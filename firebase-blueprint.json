@@ -1,0 +1,63 @@
+{
+  "entities": {
+    "Style": {
+      "title": "Architecture Style",
+      "description": "Information about a specific architectural style.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Style name (e.g., Brutalism)" },
+        "description": { "type": "string", "description": "Brief introduction to the style" },
+        "characteristics": { "type": "string", "description": "Key features of the style" },
+        "imageUrl": { "type": "string", "description": "Representative image" }
+      },
+      "required": ["name", "description"]
+    },
+    "Architect": {
+      "title": "Architect",
+      "description": "Famous architect profile.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Architect name" },
+        "origin": { "type": "string", "enum": ["Taiwan", "International"], "description": "Origin of the architect" },
+        "introduction": { "type": "string", "description": "Biography and design philosophy" },
+        "imageUrl": { "type": "string", "description": "Portrait or signature project image" },
+        "notableWorksIds": { "type": "array", "description": "List of project IDs" }
+      },
+      "required": ["name", "origin", "introduction"]
+    },
+    "Project": {
+      "title": "Architectural Project",
+      "description": "Specific building case study.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "architectId": { "type": "string" },
+        "styleId": { "type": "string" },
+        "description": { "type": "string" },
+        "location": { "type": "string" },
+        "year": { "type": "string" },
+        "images": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["title", "architectId"]
+    },
+    "UserPreference": {
+      "title": "User Preferences",
+      "description": "User's liked items and AI-analyzed persona.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "likedStyles": { "type": "array", "items": { "type": "string" } },
+        "likedArchitects": { "type": "array", "items": { "type": "string" } },
+        "likedProjects": { "type": "array", "items": { "type": "string" } },
+        "aiPersona": { "type": "string", "description": "AI analysis of user preferences" }
+      },
+      "required": ["userId"]
+    }
+  },
+  "firestore": {
+    "/styles/{styleId}": { "schema": "Style", "description": "Architectural styles" },
+    "/architects/{architectId}": { "schema": "Architect", "description": "Architect profiles" },
+    "/projects/{projectId}": { "schema": "Project", "description": "Building project entries" },
+    "/user_preferences/{userId}": { "schema": "UserPreference", "description": "User specific data" }
+  }
+}
